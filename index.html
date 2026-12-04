@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hélder Carreira, livros</title>
+<meta name="description" content="Livros de Hélder Carreira: A menina da ilha, As coisas boas demoram tempo e A Interioridade e o Mundo.">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Source+Sans+3:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* Layout: cabeçalho fixo discreto, abertura em duas colunas, um bloco por livro com a capa à esquerda, formulário de pedido e nota biográfica. */
+:root {
+  --paper: #f4f5f2;
+  --paper-2: #e8ece7;
+  --ink: #141f38;
+  --muted: #566074;
+  --accent: #1f5f66;
+  --warm: #b4532a;
+  --line: #cdd4cf;
+  --on-accent: #ffffff;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f1626;
+    --paper-2: #172139;
+    --ink: #e8ebf2;
+    --muted: #9ba6bb;
+    --accent: #72c2c8;
+    --warm: #e88f65;
+    --line: #2a3550;
+    --on-accent: #0f1626;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f1626;
+  --paper-2: #172139;
+  --ink: #e8ebf2;
+  --muted: #9ba6bb;
+  --accent: #72c2c8;
+  --warm: #e88f65;
+  --line: #2a3550;
+  --on-accent: #0f1626;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+img { max-width: 100%; display: block; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: var(--warm); }
+:focus-visible { outline: 3px solid var(--warm); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.15; margin: 0; text-wrap: balance; }
+p { margin: 0 0 1em; }
+.wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+
+/* Cabeçalho */
+.topbar { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--line); }
+.topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; flex-wrap: wrap; }
+.brand { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; color: var(--ink); text-decoration: none; }
+.nav { display: flex; gap: 22px; font-size: 0.95rem; font-weight: 500; }
+.nav a { color: var(--ink); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+.nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* Abertura */
+.hero { padding: 72px 0 64px; }
+.hero .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
+.eyebrow { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--warm); margin-bottom: 18px; }
+.hero h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); letter-spacing: -0.01em; }
+.hero h1 span { color: var(--accent); }
+.hero p.lead { font-size: 1.2rem; color: var(--muted); max-width: 34em; margin-top: 24px; }
+.hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.covers { display: flex; justify-content: center; align-items: flex-end; gap: 0; padding-right: 8px; }
+.covers img { width: 31%; border-radius: 3px; box-shadow: 0 14px 30px rgba(10, 20, 40, 0.28); }
+.covers img:nth-child(1) { transform: translateY(18px) rotate(-3deg); margin-right: -4%; }
+.covers img:nth-child(2) { z-index: 2; width: 36%; }
+.covers img:nth-child(3) { transform: translateY(18px) rotate(3deg); margin-left: -4%; }
+
+/* Botões */
+.btn { display: inline-block; font: 600 0.98rem/1 var(--font-body); padding: 13px 20px; border-radius: 4px; border: 2px solid var(--accent); text-decoration: none; cursor: pointer; }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.btn-ghost { background: transparent; color: var(--accent); }
+.btn-ghost:hover { background: var(--accent); color: var(--on-accent); }
+[hidden] { display: none !important; }
+.btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+
+/* Livros */
+.section-head { padding: 24px 0 8px; }
+.section-head h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
+.book { padding: 56px 0; border-top: 1px solid var(--line); }
+.book .wrap { display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: start; }
+.book .cover img { width: 100%; border-radius: 3px; box-shadow: 0 18px 38px rgba(10, 20, 40, 0.25); }
+.book .kind { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--warm); margin-bottom: 12px; }
+.book h3 { font-size: clamp(1.9rem, 4vw, 2.7rem); }
+.book .sub { font-family: var(--font-display); font-size: 1.2rem; color: var(--muted); margin-top: 8px; }
+.book .text { margin-top: 24px; max-width: 38em; }
+.book .text p:last-child { font-family: var(--font-display); font-size: 1.15rem; color: var(--accent); }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 24px 0 0; padding: 16px 0; border-block: 1px solid var(--line); font-size: 0.92rem; }
+.facts div { display: flex; flex-direction: column; }
+.facts dt { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 0; font-variant-numeric: tabular-nums; }
+.buy { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 24px; }
+.price { font-family: var(--font-display); font-size: 1.8rem; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1; }
+.price small { display: block; font: 400 0.78rem/1.4 var(--font-body); color: var(--muted); margin-top: 4px; }
+
+/* Pedido ao autor */
+.order { background: var(--paper-2); padding: 72px 0; border-top: 1px solid var(--line); }
+.order .intro { max-width: 40em; }
+.order h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin: 0 0 16px; }
+.order-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; margin-top: 36px; align-items: start; }
+.lines { display: grid; gap: 14px; }
+.line { display: grid; grid-template-columns: 56px 1fr auto; gap: 16px; align-items: center; padding: 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; }
+.line img { width: 56px; border-radius: 2px; }
+.line .t { font-family: var(--font-display); font-size: 1.15rem; font-weight: 500; line-height: 1.2; }
+.line .p { font-size: 0.9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); }
+.stepper button { width: 38px; height: 40px; border: 0; background: transparent; color: var(--ink); font-size: 1.25rem; cursor: pointer; }
+.stepper button:hover { background: var(--paper-2); color: var(--accent); }
+.stepper input { width: 40px; height: 40px; border: 0; border-inline: 1px solid var(--line); text-align: center; font: 600 1rem var(--font-body); background: transparent; color: var(--ink); font-variant-numeric: tabular-nums; -moz-appearance: textfield; }
+.stepper input::-webkit-outer-spin-button, .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.total { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 4px 0; margin-top: 4px; border-top: 2px solid var(--ink); font-size: 0.95rem; }
+.total strong { font-family: var(--font-display); font-size: 1.8rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.fields { display: grid; gap: 16px; margin-top: 22px; }
+label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+label span { font-weight: 400; color: var(--muted); }
+input[type="text"], textarea { width: 100%; padding: 11px 12px; font: 400 1rem var(--font-body); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 4px; }
+input[type="text"]:focus, textarea:focus { border-color: var(--accent); }
+textarea { resize: vertical; min-height: 84px; }
+.msg-box textarea { min-height: 280px; font-size: 0.95rem; line-height: 1.55; background: var(--paper); }
+.msg-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 14px; }
+.status { font-size: 0.9rem; color: var(--accent); min-height: 1.4em; }
+.hint { font-size: 0.9rem; color: var(--muted); margin-top: 12px; }
+
+/* Autor */
+.author { padding: 80px 0; }
+.author .wrap { display: grid; grid-template-columns: 300px 1fr; gap: 56px; }
+.author h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
+.author .body { max-width: 40em; }
+.author .links { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px 22px; font-weight: 500; }
+
+footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: 0.86rem; color: var(--muted); }
+footer p { margin: 0 0 6px; }
+
+@media (max-width: 860px) {
+  .hero { padding: 40px 0 48px; }
+  .hero .wrap, .book .wrap, .order-grid, .author .wrap { grid-template-columns: 1fr; gap: 32px; }
+  .covers { order: -1; max-width: 420px; margin-inline: auto; }
+  .book .cover { max-width: 260px; }
+  .book { padding: 40px 0; }
+  .order, .author { padding: 48px 0; }
+}
+@media (max-width: 480px) {
+  .nav { gap: 16px; font-size: 0.9rem; }
+  .line { grid-template-columns: 48px 1fr; }
+  .line img { width: 48px; }
+  .line .stepper { grid-column: 1 / -1; justify-self: start; }
+}
+</style>
+<link rel="canonical" href="https://heldercarreira.com/">
+<meta property="og:title" content="Hélder Carreira, livros">
+<meta property="og:url" content="https://heldercarreira.com/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://heldercarreira.com/img/a-menina-da-ilha.png">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#inicio">Hélder Carreira</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#livros">Livros</a>
+      <a href="#ao-autor">Comprar ao autor</a>
+      <a href="#autor">O autor</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Escritor · ensaio e romance</p>
+        <h1>As coisas boas <span>demoram tempo.</span></h1>
+        <p class="lead">Hélder Carreira é professor, investigador e escritor. Publicou um ensaio sobre a condição contemporânea e romances: um passado em Sintra, outro numa ilha da Ria Formosa.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#livros">Ver os livros</a>
+          <a class="btn btn-ghost" href="#ao-autor">Pedir ao autor</a>
+        </div>
+      </div>
+      <div class="covers">
+        <img src="img/as-coisas-boas.png" alt="Capa de As coisas boas demoram tempo">
+        <img src="img/a-menina-da-ilha.png" alt="Capa de A menina da ilha">
+        <img src="img/interioridade.png" alt="Capa de A Interioridade e o Mundo">
+      </div>
+    </div>
+  </section>
+
+  <section id="livros" aria-labelledby="h-livros">
+    <div class="wrap section-head"><h2 id="h-livros">Os livros</h2></div>
+
+    <article class="book" id="menina-da-ilha">
+      <div class="wrap">
+        <div class="cover"><img src="img/a-menina-da-ilha.png" alt="Capa de A menina da ilha: uma mulher de vestido branco caminha numa praia ao pôr do sol"></div>
+        <div>
+          <p class="kind">Romance · o mais recente</p>
+          <h3>A menina da ilha</h3>
+          <div class="text">
+            <p>Janeiro de 1982. Diana Oliveira tem 17 anos quando atravessa a ria pela primeira vez e chega à Ilha da Armona com a mãe, duas malas e uma vida deixada para trás em Lisboa. Não há plano. Há apenas o mar, o silêncio de uma ilha no inverno e o tempo, de repente, todo seu.</p>
+            <p>O que se segue são 13 anos de uma formação que nenhuma escola ensina: uma biblioteca construída por uma professora reformada que guarda livros como quem guarda segredos, um pescador viúvo de gestos precisos e palavras contadas, uma menina que organiza casas de conchas na areia sabendo que o mar as vai levar.</p>
+            <p>Um romance sobre o que um lugar faz a uma pessoa quando ela lhe dá tempo suficiente para agir.</p>
+          </div>
+          <dl class="facts">
+            <div><dt>Ano</dt><dd>2026</dd></div>
+            <div><dt>Páginas</dt><dd>303</dd></div>
+            <div><dt>Formato</dt><dd>Brochura com badanas</dd></div>
+            <div><dt>ISBN</dt><dd>978-65-266-8167-1</dd></div>
+          </dl>
+          <div class="buy">
+            <div class="price">20,07 €<small>sem IVA</small></div>
+            <a class="btn btn-primary" href="https://clubedeautores.pt/livro/a-menina-da-ilha">Comprar no Clube de Autores</a>
+            <a class="btn btn-ghost" href="#ao-autor" data-add="ilha">Comprar ao autor</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="book" id="coisas-boas">
+      <div class="wrap">
+        <div class="cover"><img src="img/as-coisas-boas.png" alt="Capa de As coisas boas demoram tempo: aguarela de um casal de mãos dadas diante de colinas enevoadas"></div>
+        <div>
+          <p class="kind">Romance</p>
+          <h3>As coisas boas demoram tempo</h3>
+          <p class="sub">Uma história de amor portuguesa inesquecível</p>
+          <div class="text">
+            <p>Há encontros que parecem acaso e talvez sejam destino. Numa livraria em Sintra, Afonso e Inês cruzam olhares entre livros antigos. Não falam. O silêncio guarda promessas ainda sem forma.</p>
+            <p>Três meses depois, quando o acaso os reencontra, começam devagar. Ele carrega o fantasma de Leonor e a certeza de que o amor exige sacrifícios impossíveis. Ela traz dúvidas sobre equilibrar ambição e entrega. Aprendem que o tempo não apaga feridas; transforma-as em sabedoria.</p>
+            <p>Romance sobre amor que não acontece por magia; constrói-se por escolha.</p>
+          </div>
+          <dl class="facts">
+            <div><dt>Ano</dt><dd>2026</dd></div>
+            <div><dt>Páginas</dt><dd>265</dd></div>
+            <div><dt>Formato</dt><dd>Brochura com badanas</dd></div>
+            <div><dt>ISBN</dt><dd>978-65-266-6443-8</dd></div>
+          </dl>
+          <div class="buy">
+            <div class="price">20,72 €<small>sem IVA</small></div>
+            <a class="btn btn-primary" href="https://clubedeautores.pt/livro/as-coisas-boas-demoram-tempo">Comprar no Clube de Autores</a>
+            <a class="btn btn-ghost" href="#ao-autor" data-add="coisas">Comprar ao autor</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="book" id="interioridade">
+      <div class="wrap">
+        <div class="cover"><img src="img/interioridade.png" alt="Capa de A Interioridade e o Mundo: um círculo dividido em quatro dentro de um quadrado, sobre fundo claro"></div>
+        <div>
+          <p class="kind">Ensaio · filosofia</p>
+          <h3>A Interioridade e o Mundo</h3>
+          <p class="sub">Ensaio sobre a condição contemporânea</p>
+          <div class="text">
+            <p>Como habitar o presente com lucidez numa época marcada por crises convergentes? Esta interrogação atravessa um ensaio que percorre sete dimensões constitutivas de uma vida examinada: o conhecimento profundo do mundo; a escrita rigorosa como disciplina de pensamento; o compromisso com a excelência sem perfeccionismo paralisante; o cultivo deliberado da interioridade; a natureza relacional da existência humana; a responsabilidade face à sustentabilidade civilizacional; a lucidez como prática quotidiana.</p>
+            <p>Não se oferecem respostas definitivas, mas antes a cartografia de um território onde cada pessoa deve negociar o seu próprio percurso.</p>
+          </div>
+          <dl class="facts">
+            <div><dt>Ano</dt><dd>2025</dd></div>
+            <div><dt>Páginas</dt><dd>205</dd></div>
+            <div><dt>Formato</dt><dd>Brochura com badanas</dd></div>
+            <div><dt>ISBN</dt><dd>978-65-266-5706-5</dd></div>
+          </dl>
+          <div class="buy">
+            <div class="price">18,88 €<small>sem IVA</small></div>
+            <a class="btn btn-primary" href="https://clubedeautores.pt/livro/a-interioridade-e-o-mundo">Comprar no Clube de Autores</a>
+            <a class="btn btn-ghost" href="#ao-autor" data-add="inter">Comprar ao autor</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="order" id="ao-autor" aria-labelledby="h-ao-autor">
+    <div class="wrap">
+      <div class="intro">
+        <p class="eyebrow">Diretamente ao autor</p>
+        <h2 id="h-ao-autor">Comprar ao autor</h2>
+        <p>Pode pedir os livros ao próprio Hélder Carreira, com dedicatória se quiser. Escolha os exemplares, preencha os dados e envie o pedido. O preço é o mesmo do Clube de Autores. O autor responde por email com os portes e a forma de pagamento.</p>
+      </div>
+
+      <div class="order-grid">
+        <div>
+          <div class="lines" id="lines"></div>
+          <div class="total" aria-live="polite"><span>Total sem portes</span><strong id="total">0,00 €</strong></div>
+          <div class="fields">
+            <div><label for="f-nome">O seu nome</label><input type="text" id="f-nome" autocomplete="name"></div>
+            <div><label for="f-email">Email</label><input type="text" id="f-email" inputmode="email" autocomplete="email"></div>
+            <div><label for="f-tel">Telemóvel <span>(opcional)</span></label><input type="text" id="f-tel" inputmode="tel" autocomplete="tel"></div>
+            <div><label for="f-morada">Morada de envio</label><textarea id="f-morada" autocomplete="street-address"></textarea></div>
+            <div><label for="f-ded">Dedicatória <span>(opcional)</span></label><textarea id="f-ded"></textarea></div>
+            <div><label style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input type="checkbox" id="f-ok" style="margin-top:6px"><span>Autorizo o autor a usar estes dados apenas para responder a este pedido. O envio é feito através do serviço externo Web3Forms.</span></label></div>
+          </div>
+        </div>
+
+        <div class="msg-box">
+          <label for="msg">Mensagem para o autor</label>
+          <textarea id="msg" placeholder="Escolha pelo menos um exemplar para gerar a mensagem."></textarea>
+          <div class="msg-actions">
+            <input type="checkbox" id="f-bot" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+            <button type="button" class="btn btn-primary" id="copy" disabled="">Enviar mensagem</button>
+            <button type="button" class="btn btn-ghost" id="reset" hidden="">Repor mensagem automática</button>
+            <span class="status" id="status" role="status"></span>
+          </div>
+          <p class="hint">Pode escrever diretamente no texto da mensagem ou preencher os campos do pedido. O pedido segue para o autor, que responde para o email indicado.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="author" id="autor" aria-labelledby="h-autor">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">O autor</p>
+        <h2 id="h-autor">Hélder Carreira</h2>
+      </div>
+      <div class="body">
+        <p>Licenciado em Enfermagem pela Escola Superior de Enfermagem de Leiria, é especialista e mestre em Enfermagem Comunitária. É professor adjunto na Universidade de Leiria e Oeste e desenvolve investigação doutoral em Gestão na Universidade da Beira Interior.</p>
+        <p>Fundou a revista Info Saúde – dedicada à literacia em saúde – de que é coordenador editorial.</p>
+        <p>O seu percurso procura articular enfermagem, gestão, investigação e filosofia. A escrita literária é a forma que encontrou de interrogar esse cruzamento.</p>
+        <div class="links">
+          <a href="https://www.linkedin.com/in/helder-carreira">LinkedIn de Hélder Carreira</a>
+          <a href="https://www.instagram.com/heldercarreira.autor">Instagram</a>
+          <a href="https://clubedeautores.pt/livros/autores/helder-carreira">Página no Clube de Autores</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Sinopses, preços e dados dos livros recolhidos na página do autor no Clube de Autores em novembro de 2026.</p>
+    <p>© Hélder Carreira. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var books = [
+    { id: 'ilha',   title: 'A menina da ilha',             cents: 2007, img: 'img/a-menina-da-ilha.png' },
+    { id: 'coisas', title: 'As coisas boas demoram tempo', cents: 2072, img: 'img/as-coisas-boas.png' },
+    { id: 'inter',  title: 'A Interioridade e o Mundo',    cents: 1888, img: 'img/interioridade.png' }
+  ];
+  var qty = { ilha: 0, coisas: 0, inter: 0 };
+  var edited = false;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function eur(c) {
+    var s = (c / 100).toFixed(2).replace('.', ',');
+    return s + ' €';
+  }
+
+  var linesEl = $('lines');
+  books.forEach(function (b) {
+    var row = document.createElement('div');
+    row.className = 'line';
+    row.innerHTML =
+      '<img src="' + b.img + '" alt="">' +
+      '<div><div class="t">' + b.title + '</div><div class="p">' + eur(b.cents) + ' cada</div></div>' +
+      '<div class="stepper" role="group" aria-label="Exemplares de ' + b.title + '">' +
+        '<button type="button" data-d="-1" data-id="' + b.id + '" aria-label="Menos um exemplar">−</button>' +
+        '<input type="number" min="0" max="20" value="0" id="q-' + b.id + '" aria-label="Exemplares de ' + b.title + '">' +
+        '<button type="button" data-d="1" data-id="' + b.id + '" aria-label="Mais um exemplar">+</button>' +
+      '</div>';
+    linesEl.appendChild(row);
+  });
+
+  function clamp(n) { n = parseInt(n, 10); if (isNaN(n) || n < 0) n = 0; return n > 20 ? 20 : n; }
+
+  function build() {
+    var total = 0, items = [];
+    books.forEach(function (b) {
+      var q = qty[b.id];
+      if (q > 0) {
+        total += q * b.cents;
+        items.push('- ' + q + (q === 1 ? ' exemplar' : ' exemplares') + ' de ' + b.title + ' (' + eur(b.cents) + ' cada)');
+      }
+    });
+    $('total').textContent = eur(total);
+    var msg = $('msg');
+    if (!items.length) {
+      msg.value = ''; edited = false; $('reset').hidden = true;
+      msg.placeholder = 'Escolha pelo menos um exemplar para gerar a mensagem.';
+      $('copy').disabled = true;
+      return;
+    }
+    var nome = $('f-nome').value.trim();
+    var morada = $('f-morada').value.trim();
+    var ded = $('f-ded').value.trim();
+    var t = 'Olá, Hélder. Gostaria de encomendar:\n\n' + items.join('\n') +
+      '\n\nTotal sem portes: ' + eur(total) + '\n';
+    t += '\nNome: ' + (nome || '[indicar nome]');
+    t += '\nMorada de envio: ' + (morada || '[indicar morada]');
+    if (ded) t += '\nDedicatória pretendida: ' + ded;
+    t += '\n\nAgradeço que me indique os portes e a forma de pagamento.';
+    if (!edited) msg.value = t;
+    $('copy').disabled = false;
+  }
+
+  linesEl.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-id]');
+    if (!btn) return;
+    var id = btn.getAttribute('data-id');
+    qty[id] = clamp(qty[id] + parseInt(btn.getAttribute('data-d'), 10));
+    $('q-' + id).value = qty[id];
+    build();
+  });
+  linesEl.addEventListener('input', function (e) {
+    var inp = e.target.closest('input[type="number"]');
+    if (!inp) return;
+    var id = inp.id.replace('q-', '');
+    qty[id] = clamp(inp.value);
+    build();
+  });
+  ['f-nome', 'f-morada', 'f-ded'].forEach(function (id) { $(id).addEventListener('input', build); });
+
+  document.querySelectorAll('[data-add]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var id = a.getAttribute('data-add');
+      if (qty[id] === 0) { qty[id] = 1; $('q-' + id).value = 1; build(); }
+    });
+  });
+
+  $('msg').addEventListener('input', function () { edited = true; $('reset').hidden = false; });
+  $('reset').addEventListener('click', function () { edited = false; $('reset').hidden = true; build(); });
+
+  function status(t, bad) { var el = $('status'); el.textContent = t; el.style.color = bad ? 'var(--warm)' : ''; }
+  var KEY = '4730cb27-33bc-47eb-a819-52d29940f0d2';
+  $('copy').addEventListener('click', function () {
+    var btn = $('copy');
+    var v = function (id) { return $(id).value.trim(); };
+    var falta = [];
+    if (!v('f-nome')) falta.push('O seu nome');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('f-email'))) falta.push('Email');
+    if (!v('f-morada')) falta.push('Morada de envio');
+    if (!v('msg')) falta.push('Mensagem');
+    if (!$('f-ok').checked) falta.push('autorização');
+    if (falta.length) { status('Verifique estes campos: ' + falta.join(', ') + '.', true); return; }
+    var dados = {
+      access_key: KEY,
+      subject: 'Pedido de livros no site',
+      from_name: 'heldercarreira.com',
+      name: v('f-nome'),
+      email: v('f-email'),
+      'Telemóvel': v('f-tel'),
+      'Morada de envio': v('f-morada'),
+      'Dedicatória': v('f-ded'),
+      'Total sem portes': $('total').textContent,
+      message: v('msg'),
+      botcheck: $('f-bot').checked
+    };
+    btn.disabled = true;
+    status('A enviar…');
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(dados)
+    }).then(function (r) { return r.json(); }).then(function (res) {
+      if (!res.success) throw new Error(res.message);
+      books.forEach(function (b) { qty[b.id] = 0; $('q-' + b.id).value = 0; });
+      ['f-nome', 'f-email', 'f-tel', 'f-morada', 'f-ded'].forEach(function (id) { $(id).value = ''; });
+      $('f-ok').checked = false;
+      edited = false;
+      build();
+      status('Pedido enviado. O autor responde por email com os portes e a forma de pagamento.');
+    }).catch(function () {
+      status('Não foi possível enviar o pedido. Tente de novo dentro de instantes.', true);
+      btn.disabled = false;
+    });
+  });
+  build();
+})();
+</script>
+
+</body></html>
