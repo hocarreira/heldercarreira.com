@@ -147,7 +147,10 @@ textarea { resize: vertical; min-height: 84px; }
 
 /* Autor */
 .author { padding: 80px 0; }
-.author .wrap { display: grid; grid-template-columns: 300px 1fr; gap: 56px; }
+.author .wrap { display: grid; grid-template-columns: 380px 1fr; gap: 56px; align-items: center; }
+.author .portrait { margin: 0; }
+.author .portrait img { width: 100%; height: auto; border-radius: 3px; box-shadow: 0 18px 38px rgba(10, 20, 40, 0.25); }
+.author h2 { margin-bottom: 24px; }
 .author h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
 .author .body { max-width: 40em; }
 .author .links { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px 22px; font-weight: 500; }
@@ -167,6 +170,7 @@ footer p { margin: 0 0 6px; }
   .hero .wrap, .book .wrap, .order-grid, .author .wrap, .invite .wrap { grid-template-columns: 1fr; gap: 32px; }
   .covers { order: -1; max-width: 420px; margin-inline: auto; }
   .book .cover { max-width: 260px; }
+  .author .portrait { width: 100%; max-width: 420px; }
   .book { padding: 40px 0; }
   .order, .author, .invite { padding: 48px 0; }
 }
@@ -338,11 +342,12 @@ footer p { margin: 0 0 6px; }
 
   <section class="author" id="autor" aria-labelledby="h-autor">
     <div class="wrap">
-      <div>
+      <figure class="portrait">
+        <img src="img/autor.jpg" width="900" height="1394" loading="lazy" alt="Retrato a preto e branco de Hélder Carreira diante de uma estante, com a frase: “Quem se demora por dentro chega inteiro ao mundo.”">
+      </figure>
+      <div class="body">
         <p class="eyebrow">O autor</p>
         <h2 id="h-autor">Hélder Carreira</h2>
-      </div>
-      <div class="body">
         <p>Licenciado em Enfermagem pela Escola Superior de Enfermagem de Leiria, é especialista e mestre em Enfermagem Comunitária. É professor adjunto na Universidade de Leiria e Oeste e desenvolve investigação doutoral em Gestão na Universidade da Beira Interior.</p>
         <p>Fundou a revista Info Saúde – dedicada à literacia em saúde – de que é coordenador editorial.</p>
         <p>O seu percurso procura articular enfermagem, gestão, investigação e filosofia. A escrita literária é a forma que encontrou de interrogar esse cruzamento.</p>
