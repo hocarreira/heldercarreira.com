@@ -152,16 +152,23 @@ textarea { resize: vertical; min-height: 84px; }
 .author .body { max-width: 40em; }
 .author .links { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px 22px; font-weight: 500; }
 
+/* Convites */
+.invite { background: var(--paper-2); padding: 72px 0; border-top: 1px solid var(--line); }
+.invite .wrap { display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: start; }
+.invite h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin-bottom: 16px; }
+.invite .fields { margin-top: 0; max-width: 40em; }
+select { width: 100%; padding: 11px 12px; font: 400 1rem var(--font-body); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 4px; }
+
 footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: 0.86rem; color: var(--muted); }
 footer p { margin: 0 0 6px; }
 
 @media (max-width: 860px) {
   .hero { padding: 40px 0 48px; }
-  .hero .wrap, .book .wrap, .order-grid, .author .wrap { grid-template-columns: 1fr; gap: 32px; }
+  .hero .wrap, .book .wrap, .order-grid, .author .wrap, .invite .wrap { grid-template-columns: 1fr; gap: 32px; }
   .covers { order: -1; max-width: 420px; margin-inline: auto; }
   .book .cover { max-width: 260px; }
   .book { padding: 40px 0; }
-  .order, .author { padding: 48px 0; }
+  .order, .author, .invite { padding: 48px 0; }
 }
 @media (max-width: 480px) {
   .nav { gap: 16px; font-size: 0.9rem; }
@@ -184,6 +191,7 @@ footer p { margin: 0 0 6px; }
       <a href="#livros">Livros</a>
       <a href="#ao-autor">Comprar ao autor</a>
       <a href="#autor">O autor</a>
+      <a href="#convites">Convites</a>
     </nav>
   </div>
 </header>
@@ -343,7 +351,42 @@ footer p { margin: 0 0 6px; }
           <a href="https://www.instagram.com/heldercarreira.autor">Instagram</a>
           <a href="https://clubedeautores.pt/livros/autores/helder-carreira">Página no Clube de Autores</a>
         </div>
+        <div class="buy"><a class="btn btn-primary" href="#convites">Convidar o autor</a></div>
       </div>
+    </div>
+  </section>
+
+  <section class="invite" id="convites" aria-labelledby="h-convites">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Convites</p>
+        <h2 id="h-convites">Convidar o autor</h2>
+        <p>Se quiser organizar uma apresentação de livro, uma tertúlia, um evento numa escola ou biblioteca, ou uma conferência, entre em contacto.</p>
+      </div>
+      <form class="fields" id="invite-form" novalidate>
+        <div><label for="c-nome">Nome</label><input type="text" id="c-nome" autocomplete="name"></div>
+        <div><label for="c-email">Email</label><input type="text" id="c-email" inputmode="email" autocomplete="email"></div>
+        <div><label for="c-tipo">Tipo de encontro</label>
+          <select id="c-tipo">
+            <option value="">Escolha uma opção</option>
+            <option>Apresentação de livro</option>
+            <option>Tertúlia ou clube de leitura</option>
+            <option>Escola ou biblioteca</option>
+            <option>Conferência ou congresso</option>
+            <option>Outro</option>
+          </select>
+        </div>
+        <div><label for="c-entidade">Entidade <span>(opcional)</span></label><input type="text" id="c-entidade" autocomplete="organization"></div>
+        <div><label for="c-data">Data prevista <span>(opcional)</span></label><input type="text" id="c-data"></div>
+        <div><label for="c-local">Local ou à distância <span>(opcional)</span></label><input type="text" id="c-local"></div>
+        <div><label for="c-msg">Mensagem</label><textarea id="c-msg"></textarea></div>
+        <div><label style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input type="checkbox" id="c-ok" style="margin-top:6px"><span>Autorizo o uso destes dados exclusivamente para responder ao meu convite. O envio é feito através do serviço externo Web3Forms.</span></label></div>
+        <input type="checkbox" id="c-bot" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+        <div class="msg-actions">
+          <button type="submit" class="btn btn-primary" id="c-send">Enviar convite</button>
+          <span class="status" id="c-status" role="status"></span>
+        </div>
+      </form>
     </div>
   </section>
 </main>
@@ -490,6 +533,48 @@ footer p { margin: 0 0 6px; }
     });
   });
   build();
+
+  $('invite-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var btn = $('c-send');
+    var v = function (id) { return $(id).value.trim(); };
+    var say = function (t, bad) { var el = $('c-status'); el.textContent = t; el.style.color = bad ? 'var(--warm)' : ''; };
+    var falta = [];
+    if (!v('c-nome')) falta.push('Nome');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('c-email'))) falta.push('Email');
+    if (!v('c-tipo')) falta.push('Tipo de encontro');
+    if (!v('c-msg')) falta.push('Mensagem');
+    if (!$('c-ok').checked) falta.push('autorização');
+    if (falta.length) { say('Verifique estes campos: ' + falta.join(', ') + '.', true); return; }
+    var dados = {
+      access_key: KEY,
+      subject: 'Convite ao autor',
+      from_name: 'heldercarreira.com',
+      name: v('c-nome'),
+      email: v('c-email'),
+      'Tipo de encontro': v('c-tipo'),
+      'Entidade': v('c-entidade'),
+      'Data prevista': v('c-data'),
+      'Local': v('c-local'),
+      message: v('c-msg'),
+      botcheck: $('c-bot').checked
+    };
+    btn.disabled = true;
+    say('A enviar…');
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(dados)
+    }).then(function (r) { return r.json(); }).then(function (res) {
+      if (!res.success) throw new Error(res.message);
+      $('invite-form').reset();
+      say('Obrigado pelo convite. Responderei para o email indicado.');
+      btn.disabled = false;
+    }).catch(function () {
+      say('Não foi possível enviar o convite. Tente de novo dentro de instantes.', true);
+      btn.disabled = false;
+    });
+  });
 })();
 </script>
 
